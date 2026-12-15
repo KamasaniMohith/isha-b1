@@ -1,10 +1,12 @@
 # ISHA-B1 | Agent architecture v0.1
 
+This describes later phases. The [Phase 0 decisions](07-phase-0-decisions.md) select PostgreSQL-backed jobs and a separate Node worker for durable execution.
+
 ## Controlled execution, not an agent swarm
 One orchestrator, typed workflow registry and role labels. Roles are capability groupings, not independent always-running agents. Operations Manager routes; Campaign Coordinator reconciles; Contract Analyst extracts facts; Outreach Specialist drafts; Reporting Specialist summarizes. Research, Content and Finance roles are future capabilities beyond P0 manual evidence and approved fee facts.
 
 ## Run lifecycle
-queued → planning → executing → verifying → succeeded. A step requiring approval pauses at awaiting_approval and resumes only on valid decision. failed and cancelled are terminal; rejected action is recorded as not performed and run outcome must reflect it. A retry creates an explicit attempt or linked run; never silently repeat completed effects. Persist plan and step results; expose concise progress, not private reasoning.
+queued → planning → executing → verifying → succeeded. A step requiring approval pauses at awaiting_approval and resumes only on valid decision. failed and cancelled are terminal; rejected action is recorded as not performed and run outcome must reflect it. A retry creates an explicit attempt or linked run; never silently repeat completed effects. Persist the plan and step results. Preserve attempt, approval decision and evidence revision history. Record authorization, execution and verification as distinct states. Expose concise progress and evidence to users.
 
 ## Registered P0 workflows
 | Workflow | Tools and output |

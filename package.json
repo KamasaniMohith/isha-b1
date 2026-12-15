@@ -1,0 +1,20 @@
+{
+  "name": "isha-b1",
+  "version": "0.1.0",
+  "private": true,
+  "packageManager": "npm@10.9.7",
+  "engines": { "node": "^22.12.0 || ^24.0.0" },
+  "workspaces": ["apps/*", "packages/*"],
+  "scripts": {
+    "dev": "npm run dev -w @isha/web",
+    "lint": "npm run lint -w @isha/web",
+    "typecheck": "npm run typecheck -w @isha/web",
+    "test": "npm run test -w @isha/web",
+    "test:browser": "playwright test",
+    "build": "npm run build -w @isha/web",
+    "start": "npm run start -w @isha/web"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0"
+  }
+}

@@ -2,7 +2,7 @@
 
 > An AI-powered operations workforce for influencer marketing agencies.
 
-**Status:** Pre-alpha — product design and technical planning.
+**Status:** Pre-alpha. The Phase 0 workspace foundation is under verification.
 
 ## Overview
 
@@ -24,7 +24,7 @@ These capabilities are planned, not yet verified as implemented.
 | Layer | Technology |
 | --- | --- |
 | Application | Next.js, TypeScript |
-| Interface | Tailwind CSS, shadcn/ui |
+| Interface | Tailwind CSS, Geist, Geist Mono. Use shadcn/ui where appropriate. |
 | Database and authentication | Supabase / PostgreSQL |
 | AI | Provider-independent LLM adapter |
 | Background execution | PostgreSQL-backed job queue and Node.js worker |
@@ -36,28 +36,22 @@ Provider selection, hosting and infrastructure costs remain subject to validatio
 
 ```text
 isha-b1/
-├── README.md
 ├── AGENTS.md
-└── docs/
-    ├── Master_Product_Blueprint.docx
-    ├── PRD.docx
-    ├── 03-system-architecture.md
-    ├── 04-database-architecture.md
-    ├── 05-agent-architecture.md
-    └── 06-design-standard.md
+├── apps/web/           Next.js routes, UI, Supabase clients, auth and workspace modules
+├── docs/              Product, architecture, decisions and prototype references
+├── supabase/          Versioned migrations and read-only verification SQL
+└── tests/             Browser fixtures and database authorization checks
 ```
 
-This is the intended planning layout; local filenames may differ. Application source directories will be added during implementation.
+The [Phase 0 decisions](docs/07-phase-0-decisions.md) govern the foundation where the original PRD and blueprint differ. Later phases can add npm workspaces for shared domain services, integrations and the separate Node worker.
 
 ## Development roadmap
 
-1. Complete and validate the interactive prototype.
-2. Review architecture, security and database specifications.
-3. Implement workspace authentication and tenant isolation.
-4. Implement campaign operations and controlled AI execution.
-5. Add approvals, reporting and audit trails.
-6. Verify functionality, security and operational costs before deployment.
-7. Validate the product through customer pilots.
+1. Use the approved Iteration 02 prototype as the working visual reference.
+2. Phase 0: verify workspace authentication, tenant isolation and private storage policies.
+3. Phase 1: implement campaign records and document intake.
+4. Later phases: add reconciliation, controlled execution, approvals and reporting.
+5. Verify security, reliability and operational costs before deployment or pilot use.
 
 ## Engineering standards
 
@@ -83,7 +77,31 @@ git clone https://github.com/KamasaniMohith/isha-b1.git
 cd isha-b1
 ```
 
-Review the planning documents and `AGENTS.md`. Runtime installation, environment variables, database migrations and development commands will be documented once the application foundation is implemented.
+Use Node.js 22.12+ or Node.js 24 and npm 10. Install the locked dependencies, then copy [the web environment template](apps/web/.env.example) to `apps/web/.env.local`.
+
+| Variable | Value |
+| --- | --- |
+| `NEXT_PUBLIC_SUPABASE_URL` | URL of the authorized Supabase development project |
+| `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Project publishable key from the Supabase dashboard |
+| `ISHA_APP_URL` | Browser origin, such as `http://localhost:3000`. The Auth redirect allowlist must include its `/auth/callback` path. |
+
+```bash
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open `http://localhost:3000`. Workspace operations require the administrator to apply the approved migrations. See [migration order and verification](docs/08-phase-0-verification.md).
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npx --no-install playwright install chromium
+npm run test:browser
+```
+
+The browser suite uses an isolated HTTP fixture for Supabase. See the verification guide for the database checks and hosted acceptance steps.
 
 ## References
 
