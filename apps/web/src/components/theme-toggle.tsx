@@ -1,5 +1,7 @@
 "use client";
 
+import { ProductIcon } from "./product-icon";
+
 export function ThemeToggle() {
   function toggleTheme() {
     const root = document.documentElement;
@@ -10,5 +12,9 @@ export function ThemeToggle() {
     document.cookie = `isha-theme=${next}; Path=/; Max-Age=31536000; SameSite=Lax${secure}`;
   }
 
-  return <button type="button" className="button quiet" onClick={toggleTheme} aria-label="Toggle light and dark theme">Theme</button>;
+  return (
+    <button type="button" className="icon-button" onClick={toggleTheme} aria-label="Toggle light and dark theme" title="Toggle light and dark theme">
+      <ProductIcon name="sun" />
+    </button>
+  );
 }

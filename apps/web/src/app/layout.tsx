@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import "./globals.css";
+import "./product.css";
+import "./operations.css";
 
 export const metadata: Metadata = {
   title: { default: "ISHA-B1", template: "%s · ISHA-B1" },

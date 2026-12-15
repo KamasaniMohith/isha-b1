@@ -12,33 +12,35 @@ export default async function TeamPage({ params }: PageProps<"/workspaces/[agenc
 
   return (
     <AppShell user={user} workspaces={workspaces} selected={{ ...agency, role: membership.role }} page="team">
-      <div className="section-heading">
-        <h1>Team</h1>
-        <p>Manage access to {agency.name}.</p>
-      </div>
-      <div className="workspace-grid">
-        <section className="panel" aria-labelledby="team-members">
-          <h2 id="team-members">Active members</h2>
-          <ul className="row-list">
-            {members.map((member) => (
-              <li className="member-row" key={member.user_id}>
-                <div className="member-info">
-                  <p className="mono account-id">{member.user_id}</p>
-                  <p className="muted"><span className="capitalize">{member.role}</span>
-                    {member.user_id === user.id && " · You"}
-                    {member.finance_access && " · Finance access"}
-                  </p>
-                </div>
-                {member.user_id !== user.id && canChangeMember(membership.role, member.role, member.finance_access)
-                  && <RevokeMember agencyId={agencyId} accountId={member.user_id} />}
-              </li>
-            ))}
-          </ul>
-        </section>
-        <section className="panel stack" aria-labelledby="save-membership">
-          <h2 id="save-membership">Add or update a member</h2>
-          <MemberForm agencyId={agencyId} isOwner={membership.role === "owner"} />
-        </section>
+      <div className="operations-stack">
+        <div className="section-heading">
+          <h1>Team</h1>
+          <p>Manage access to {agency.name}.</p>
+        </div>
+        <div className="workspace-grid">
+          <section className="panel" aria-labelledby="team-members">
+            <h2 id="team-members">Active members</h2>
+            <ul className="row-list">
+              {members.map((member) => (
+                <li className="member-row" key={member.user_id}>
+                  <div>
+                    <strong>{member.user_id === user.id ? "Your account" : "Team member"}</strong>
+                    <p className="muted"><span className="capitalize">{member.role}</span>
+                      {member.finance_access && " · Finance access"}
+                    </p>
+                    <details><summary>Account ID</summary><code>{member.user_id}</code></details>
+                  </div>
+                  {member.user_id !== user.id && canChangeMember(membership.role, member.role, member.finance_access)
+                    && <RevokeMember agencyId={agencyId} accountId={member.user_id} />}
+                </li>
+              ))}
+            </ul>
+          </section>
+          <section className="panel stack" aria-labelledby="save-membership">
+            <h2 id="save-membership">Add or update a member</h2>
+            <MemberForm agencyId={agencyId} isOwner={membership.role === "owner"} />
+          </section>
+        </div>
       </div>
     </AppShell>
   );

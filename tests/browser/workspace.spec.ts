@@ -16,7 +16,7 @@ function contrast(first: string, second: string) {
 }
 
 async function checkPrimaryActionContrast(page: Page) {
-  const { ink, surface } = await page.getByRole("link", { name: "Manage team" }).evaluate((element) => {
+  const { ink, surface } = await page.getByRole("link", { name: "View execution history" }).evaluate((element) => {
     const styles = getComputedStyle(element);
     return { ink: styles.color, surface: styles.backgroundColor };
   });
@@ -57,7 +57,7 @@ test("registers and returns a clear confirmation state", async ({ page }) => {
 test("signs in, switches workspace, denies an unavailable tenant and signs out", async ({ page }) => {
   await signIn(page);
   await page.getByRole("link", { name: "Bloom Media", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Bloom Media", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bloom Media · Operations HQ", exact: true })).toBeVisible();
 
   await checkPrimaryActionContrast(page);
   const desktop = page.viewportSize();
@@ -78,15 +78,15 @@ test("signs in, switches workspace, denies an unavailable tenant and signs out",
     await page.screenshot({ path: test.info().outputPath("workspace-desktop-dark.png"), fullPage: true });
   }
 
-  await page.getByText("Workspace", { exact: true }).click();
+  await page.getByRole("button", { name: "Workspace", exact: true }).click();
   await page.getByRole("link", { name: "Cedar Studio", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Cedar Studio", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Cedar Studio · Operations HQ", exact: true })).toBeVisible();
 
   await page.goto("/workspaces/44444444-4444-4444-8444-444444444444");
   await expect(page.getByRole("heading", { name: "Page unavailable" })).toBeVisible();
 
   await page.goto("/workspaces");
-  await page.getByText("Account", { exact: true }).click();
+  await page.getByRole("button", { name: "Account", exact: true }).click();
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page).toHaveURL(/\/login\?notice=signed-out$/);
   await page.goto("/workspaces");
@@ -97,7 +97,8 @@ test("creates a workspace and opens the owner team controls", async ({ page }) =
   await signIn(page);
   await page.getByLabel("Workspace name").fill("Harbor House");
   await page.getByRole("button", { name: "Create workspace", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "Harbor House" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Harbor House · Operations HQ" })).toBeVisible();
+  await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Settings" }).click();
   await expect(page.getByText("Granted", { exact: true })).toBeVisible();
   await page.getByRole("link", { name: "Manage team" }).click();
   await expect(page.getByRole("heading", { name: "Active members" })).toBeVisible();

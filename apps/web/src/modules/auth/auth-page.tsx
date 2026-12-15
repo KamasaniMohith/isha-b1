@@ -22,9 +22,9 @@ export function AuthPage({ mode, notice }: { mode: "login" | "register"; notice?
         <p className="auth-rail-caption">Agency workspaces</p>
       </aside>
       <div className="auth-pane">
-        <header className="topbar auth-topbar"><ThemeToggle /></header>
+        <header className="product-header auth-topbar"><ThemeToggle /></header>
         <main id="main" className="auth-content" tabIndex={-1}>
-          <section className="auth-card" aria-labelledby="auth-title">
+          <section className="panel auth-card" aria-labelledby="auth-title">
             <div className="section-heading">
               <h1 id="auth-title">{registration ? "Create your account" : "Sign in"}</h1>
               <p>{registration ? "Register with your work email to create or join a workspace." : "Use your work email to open your agency workspace."}</p>

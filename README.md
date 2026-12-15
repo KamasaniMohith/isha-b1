@@ -2,7 +2,7 @@
 
 > An AI-powered operations workforce for influencer marketing agencies.
 
-**Status:** Pre-alpha. The Phase 0 workspace foundation is under verification.
+**Status:** Phase 0 accepted. Phase 1A interface is available for visual review.
 
 ## Overview
 
@@ -68,7 +68,7 @@ Read `AGENTS.md` before making changes. Follow the approved specifications in `d
 
 ## Design direction
 
-Use a flexible 60–30–10 colour principle: Powdered (`#FFF6E8`), Nightly Voyager (`#2A1630`) and French Blue (`#0075C9`). Adapt for dark mode and validate contrast and accessibility on rendered screens. See the design standard for details.
+Use the approved Iteration 02 palette and layout for the Phase 1A interface. In development, open `/preview/overview` and `/preview/command-center` to compare labelled sample states. See [Phase 1A interface and verification](docs/09-phase-1a-ui.md).
 
 ## Getting started
 
