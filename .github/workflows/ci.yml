@@ -1,4 +1,4 @@
-name: Phase 0 checks
+name: Application and database checks
 
 on:
   push:
@@ -59,6 +59,9 @@ jobs:
           -f tests/database/supabase-schemas.local.sql
           -f supabase/migrations/20261215120742_workspace_foundation.sql
           -f supabase/migrations/20261215120748_private_workspace_storage.sql
+          -f supabase/migrations/20261216014823_agency_operations.sql
           -f tests/database/phase-0-authorization.local.sql
+          -f tests/database/phase-1b-authorization.local.sql
           -f supabase/verify/phase-0.sql
       - run: node tests/database/workspace-concurrency.local.mjs
+      - run: node tests/database/agency-concurrency.local.mjs

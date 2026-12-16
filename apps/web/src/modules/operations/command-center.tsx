@@ -111,7 +111,7 @@ export function CommandCenter({ preview, campaigns = [], runs = [], pending = 0,
           <button type="button" aria-pressed={side === "history"} onClick={() => setSide("history")}>History</button></div>
         {side === "context" ? <div className="operations-stack">
           <div><h2>Campaign</h2>{campaign ? <><strong>{campaign.title}</strong><p className="muted">{campaign.summary}</p></> :
-            <p className="muted">{preview ? `All ${campaigns.length} campaigns in scope.` : "No campaign data available."}</p>}</div>
+            <p className="muted">{campaigns.length ? `All ${campaigns.length} campaigns in scope.` : "No campaigns in scope."}</p>}</div>
           <div><h2>Documents</h2><p className="muted">{preview ? "None attached (simulated)." : "No documents attached."}</p></div>
           <div><h2>Approvals</h2>{preview ? <p>{pending} pending. External messages, payments and client reports always need you.</p> :
             <p className="muted">No approvals to display yet.</p>}</div>

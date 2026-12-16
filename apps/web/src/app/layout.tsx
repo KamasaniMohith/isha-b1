@@ -5,6 +5,7 @@ import { GeistMono } from "geist/font/mono";
 import "./globals.css";
 import "./product.css";
 import "./operations.css";
+import "./agency.css";
 
 export const metadata: Metadata = {
   title: { default: "ISHA-B1", template: "%s · ISHA-B1" },

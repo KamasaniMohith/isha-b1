@@ -10,12 +10,9 @@ export type NavigationKey = typeof navigationGroups[number][1][number][0];
 export const navigationItems = navigationGroups.flatMap(([, items]) => [...items]);
 
 export const forthcomingModules = {
-  campaigns: "Campaign records, deadlines and delivery tracking will appear here.",
-  creators: "Creator records and discovery will appear here.",
-  outreach: "Drafts, follow-ups and outreach activity will appear here.",
+
   workforce: "Workforce roles and assignments will appear here.",
   operations: "Execution history and operational activity will appear here.",
-  approvals: "Actions that need your approval will appear here.",
   knowledge: "Campaign briefs, contracts and agency knowledge will appear here.",
   finance: "Budgets, fees and other authorized finance records will appear here.",
   reports: "Campaign and client reports will appear here.",
