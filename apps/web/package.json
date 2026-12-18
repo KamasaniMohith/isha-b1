@@ -6,11 +6,12 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint .",
+    "lint": "eslint --config ../../eslint.config.mjs .",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run"
   },
   "dependencies": {
+    "@isha/agency-domain": "*",
     "@supabase/ssr": "0.12.7",
     "@supabase/supabase-js": "2.120.0",
     "geist": "1.10.0",

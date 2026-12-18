@@ -7,9 +7,11 @@
   "workspaces": ["apps/*", "packages/*"],
   "scripts": {
     "dev": "npm run dev -w @isha/web",
-    "lint": "npm run lint -w @isha/web",
-    "typecheck": "npm run typecheck -w @isha/web",
-    "test": "npm run test -w @isha/web",
+    "lint": "eslint --config ./eslint.config.mjs apps/web packages/agency-domain/src apps/worker/src apps/worker/test",
+    "typecheck": "npm run typecheck -w @isha/web && npm run typecheck -w @isha/worker",
+    "test": "npm run test -w @isha/web && npm run test -w @isha/worker",
+    "test:worker:integration": "npm run test:integration -w @isha/worker",
+    "worker": "npm run start -w @isha/worker",
     "test:browser": "playwright test",
     "build": "npm run build -w @isha/web",
     "start": "npm run start -w @isha/web"

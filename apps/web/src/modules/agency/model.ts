@@ -1,3 +1,5 @@
+export { isRosterMember } from "@isha/agency-domain";
+
 export const clientStatuses = ["active", "inactive", "archived"] as const;
 export const campaignStages = ["draft", "planning", "sourcing", "recruitment", "production", "review", "publishing", "reporting", "completed", "archived"] as const;
 export const relationshipStages = ["discovered", "shortlisted", "contacted", "responded", "negotiating", "confirmed", "active", "previous", "archived"] as const;
@@ -66,8 +68,4 @@ export function label(value: string) {
 export function nextCampaignStage(stage: CampaignStage) {
   const next = campaignStages[campaignStages.indexOf(stage) + 1];
   return next === "archived" ? undefined : next;
-}
-
-export function isRosterMember(status: ParticipationStage) {
-  return status !== "archived" && status !== "declined";
 }
