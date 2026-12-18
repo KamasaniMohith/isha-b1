@@ -1,5 +1,6 @@
 import { createHmac } from "node:crypto";
 import { createServer } from "node:http";
+import { agencyFixture } from "./agency-fixture.mjs";
 
 const port = 3211;
 const email = "owner@example.test";
@@ -99,6 +100,7 @@ const server = createServer(async (request, response) => {
       if (!agencies.some((agency) => agency.id === id)) agencies.push({ id, name: p_name, timezone: "UTC" });
       return send(200, id);
     }
+    if (await agencyFixture({ request, url, account, viewer, visibleAgencies, body, send, response })) return;
     return send(404, { message: "Fixture endpoint is unavailable" });
   } catch {
     return send(400, { message: "Invalid fixture request" });

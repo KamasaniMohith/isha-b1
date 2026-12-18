@@ -46,7 +46,7 @@ test("navigates with the palette and sidebar while live operations remain unavai
     page.waitForURL(/\/campaigns$/, { timeout: 25_000 }),
     page.getByRole("link", { name: "Campaigns", exact: true }).click(),
   ]);
-  await expect(page.getByText("Not available yet", { exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Campaigns", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "Collapse sidebar" }).click();
   await expect(page.locator(".product-sidebar")).toHaveCSS("width", "56px");
   await page.getByRole("button", { name: "Expand sidebar" }).click();

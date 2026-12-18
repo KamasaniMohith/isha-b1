@@ -2,7 +2,7 @@
 
 > An AI-powered operations workforce for influencer marketing agencies.
 
-**Status:** Phase 0 accepted. Phase 1A interface is available for visual review.
+**Status:** Phase 0 and Phase 1A accepted. Phase 1B and Phase 1C are implemented locally; Phase 1C acceptance is pending.
 
 ## Overview
 
@@ -69,6 +69,10 @@ Read `AGENTS.md` before making changes. Follow the approved specifications in `d
 ## Design direction
 
 Use the approved Iteration 02 palette and layout for the Phase 1A interface. In development, open `/preview/overview` and `/preview/command-center` to compare labelled sample states. See [Phase 1A interface and verification](docs/09-phase-1a-ui.md).
+
+See [Phase 1B agency operations](docs/10-phase-1b-agency-operations.md) for client, creator, campaign, deliverable, and finance permissions, plus migration order and verification.
+
+See [Phase 1C outreach and approvals](docs/11-phase-1c-outreach-approvals.md) for simulated outreach workflows, CRM transitions, the migration, and verification limits.
 
 ## Getting started
 
